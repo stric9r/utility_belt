@@ -1,16 +1,53 @@
 # utility_belt
 
-A collection of helper scripts for STM32 embedded development workflows.
+A collection of helper scripts for embedded development workflows.
 
 ---
 ## ai/CLAUDE.md
 
-General CLAUDE.md that specifies coding standard and other items that
-I personally prefer, but would be useful in other projects.
-It's a WIP. To use it, run this command to create a symlink.  Doing it 
-this way will ensure you get updates without having to re-copy.
+A project-level CLAUDE.md template for embedded firmware projects. It
+captures project-specific context (target hardware, toolchain, clock config,
+pin map, RTOS setup, memory budget, known issues) that is too narrow for the
+`firmware-development` skill to track. The skill owns engineering discipline
+and coding standards; this file feeds it project facts.
 
-`ln -s [project_root]/ai ~/.claude/CLAUDE.md`
+To use it, symlink it into your project's `.claude/` folder so Claude Code
+picks it up automatically. Using a symlink means you get updates without
+re-copying.
+
+Adding this file to the ~/.claude directory is probably not helpful.  Its really designed to be used in conjunction with global skills, with this file in the project root.
+
+```bash
+mkdir -p /path/to/your/project/.claude
+ln -s /path/to/utility_belt/ai/CLAUDE.md /path/to/your/project/.claude/CLAUDE.md
+```
+
+---
+
+## ai/skills/
+
+Reusable Claude Code skills. Each skill is a directory containing a `SKILL.md`
+and optional `references/` files that give Claude deep, domain-specific
+knowledge beyond its defaults.
+
+### Available skills
+
+| Skill | Description |
+|---|---|
+| `firmware-development` | Vendor-neutral best practices for embedded firmware: peripheral drivers, ISRs, bare-metal/RTOS architecture, communication protocols, concurrency, and a strict house coding standard. |
+
+### Installing skills
+
+Use `scripts/install_claude_skills.sh`. It finds every skill in `ai/skills/`
+and creates symlinks so updates to this repo are picked up automatically.
+
+```bash
+# Global install — available in every Claude Code session
+scripts/install_claude_skills.sh
+
+# Project install — available only in one project
+scripts/install_claude_skills.sh /path/to/your/project
+```
 
 ## scripts/stm32cube_to_vscode_sync.py
 
