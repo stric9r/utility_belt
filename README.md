@@ -34,7 +34,9 @@ knowledge beyond its defaults.
 
 | Skill | Description |
 |---|---|
+| `electronics` | Electronics educator persona covering circuit theory, component behavior, and analog/digital fundamentals: resistors, capacitors, op-amps, transistors, filters, AC/DC circuits, impedance, Bode plots, audio electronics, and power supply design. |
 | `firmware-development` | Vendor-neutral best practices for embedded firmware: peripheral drivers, ISRs, bare-metal/RTOS architecture, communication protocols, concurrency, and a strict house coding standard. |
+| `pcb-layout` | Senior hardware design engineer persona for schematic capture, PCB layout, and KiCad work: component selection, footprints, trace routing, impedance control, design-rule review, and BOM construction. |
 
 ### Installing skills
 
