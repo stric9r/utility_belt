@@ -24,6 +24,15 @@ ln -s /path/to/utility_belt/ai/CLAUDE.md /path/to/your/project/.claude/CLAUDE.md
 
 ---
 
+## ai/settings.json & ai/readonly-permissions-guide.md
+
+This json is a list of non intrusive permissions.  Any thing that can be used in
+a WSL or Linux system to read, inspect, etc without modifying the files is allowed.
+The markdown is just a description of each.
+
+Copying this is not automated with any scripts.  You must decide to put it in a 
+global scope like ~/.claude or at the project level.  
+
 ## ai/skills/
 
 Reusable Claude Code skills. Each skill is a directory containing a `SKILL.md`
